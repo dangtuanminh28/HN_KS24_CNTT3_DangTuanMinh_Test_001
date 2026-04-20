@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách chuyến bay</title>
+</head>
+<body>
+<h1>Danh sách chuyến bay</h1>
+
+<a th:href="@{/api/add}">[+] Thêm chuyến bay mới</a>
+<br><br>
+
+<table border="1" cellpadding="10">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Logo</th>
+        <th>Số hiệu</th>
+        <th>Điểm đến</th>
+        <th>Giá vé</th>
+        <th>Hành động</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="f : ${list}">
+        <td th:text="${f.id}"></td>
+        <td><img th:src=""></td>
+        <td th:text="${f.flightNumber}"></td>
+        <td th:text="${f.destination}"></td>
+        <td th:text="${f.ticketPrice}"></td>
+        <td>
+            <a th:href="@{/api/update(id=${f.id})}">Sửa</a> |
+
+            <a th:href="@{/api/delete(id=${f.id})}">Xóa</a>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(list)}">
+        <td colspan="6" style="text-align: center;">Chưa có dữ liệu chuyến bay.</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cập nhật chuyến bay</title>
+</head>
+<body>
+<h1>Cập nhật thông tin chuyến bay</h1>
+
+<form th:action="@{/api/update}" th:object="${flight}" method="post" enctype="multipart/form-data">
+
+    <div>
+        <label>ID (Không được sửa): </label>
+        <input type="number" th:field="*{id}" readonly>
+    </div>
+
+    <div>
+        <label>Số hiệu chuyến bay: </label>
+        <input type="text" th:field="*{flightNumber}" placeholder="Nhập lại số hiệu...">
+        <span th:if="${#fields.hasErrors('flightNumber')}" th:errors="*{flightNumber}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Điểm đến: </label>
+        <input type="text" th:field="*{destination}" placeholder="Nhập lại điểm đến...">
+        <span th:if="${#fields.hasErrors('destination')}" th:errors="*{destination}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Thời gian khởi hành: </label>
+        <input type="text" th:field="*{departureTime}" placeholder="Nhập lại thời gian...">
+        <span th:if="${#fields.hasErrors('departureTime')}" th:errors="*{departureTime}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Giá vé: </label>
+        <input type="number" step="0.1" th:field="*{ticketPrice}" placeholder="Nhập lại giá vé...">
+        <span th:if="${#fields.hasErrors('ticketPrice')}" th:errors="*{ticketPrice}" style="color:red"></span>
+    </div>
+
+    <div>
+        <label>Logo hiện tại: </label>
+        <img th:src="*{airLineLogo != null} ? @{'/uploads/' + *{airLineLogo}} : @{/images/default.png}" width="50">
+        <br>
+        <label>Thay đổi Logo mới: </label>
+        <input type="file" name="file">
+    </div>
+
+    <br>
+    <button type="submit">Cập nhật ngay</button>
+    <a th:href="@{/api/show}">Hủy bỏ</a>
+</form>
+</body>
+</html>

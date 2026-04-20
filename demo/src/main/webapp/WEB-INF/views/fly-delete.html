@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Xác nhận xóa</title>
+</head>
+<body>
+<h1>Xóa chuyến bay</h1>
+
+<form th:action="@{/api/delete}" method="get">
+  <p>Nhập mã ID của chuyến bay bạn muốn xóa:</p>
+  <input type="number" name="id" placeholder="Nhập ID..." required>
+
+  <br><br>
+  <button type="submit">Xác nhận xóa</button>
+  <a th:href="@{/api/show}">Hủy bỏ</a>
+</form>
+</body>
+</html>
